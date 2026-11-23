@@ -22,11 +22,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
 
 <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-  <nav className="flex gap-6 p-5 border-b">
-    <Link href="/">Home</Link>
-    <Link href="/about">About</Link>
-    <Link href="/projects">Projects</Link>
-  </nav>
+
+<nav className="flex gap-8 px-8 py-5 border-b bg-white shadow-sm">
+  <Link href="/" className="font-semibold hover:text-blue-600">
+    Home
+  </Link>
+  <Link href="/about" className="font-semibold hover:text-blue-600">
+    About
+  </Link>
+  <Link href="/projects" className="font-semibold hover:text-blue-600">
+    Projects
+  </Link>
+</nav>
+
 
   {children}
 </body>
