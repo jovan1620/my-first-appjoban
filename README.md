@@ -1,5 +1,11 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Lab 1: Projects
+
+- **Why do we await `params` in Next.js 16?** Route params are asynchronous in Next.js 16, so awaiting them gives the page the slug before it uses it.
+- **When do `loading.tsx` and `error.tsx` show?** `loading.tsx` is shown while a route is waiting to render; `error.tsx` is shown if that route throws an error.
+- **Why must `error.tsx` start with `"use client"`?** Error boundaries need client-side behavior so their retry button can respond to clicks.
+
 ## Getting Started
 
 First, run the development server:
