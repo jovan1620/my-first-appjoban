@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -18,26 +19,28 @@ export const metadata: Metadata = {
   description: "A personal site built with Next.js",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
+    <html lang="en">
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <nav className="flex gap-8 px-8 py-5 border-b bg-white shadow-sm">
+          <Link href="/" className="font-semibold hover:text-blue-600">
+            Home
+          </Link>
+          <Link href="/about" className="font-semibold hover:text-blue-600">
+            About
+          </Link>
+          <Link href="/projects" className="font-semibold hover:text-blue-600">
+            Projects
+          </Link>
+        </nav>
 
-<body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-
-<nav className="flex gap-8 px-8 py-5 border-b bg-white shadow-sm">
-  <Link href="/" className="font-semibold hover:text-blue-600">
-    Home
-  </Link>
-  <Link href="/about" className="font-semibold hover:text-blue-600">
-    About
-  </Link>
-  <Link href="/projects" className="font-semibold hover:text-blue-600">
-    Projects
-  </Link>
-</nav>
-
-
-  {children}
-</body>
-
+        {children}
+      </body>
+    </html>
   );
 }
