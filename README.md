@@ -40,3 +40,20 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+# Lab 3 – Searchable Projects Page
+
+## Questions and Answers
+
+### 1. Which of your files are Client Components, and why?
+
+My `project-search.tsx` and `favorite-button.tsx` are Client Components because they use `useState` to handle user interactions. The search component filters projects while the favorite button changes its text when clicked.
+
+### 2. Why is your `/projects` page not a Client Component?
+
+My `/projects` page is a Server Component because it gets and displays the project data on the server. It does not need `"use client"` because it does not handle interactive features directly.
+
+### 3. How does the list get from the server page to the search box?
+
+The server page gets the project data and passes it to the search component through props. The search component receives the list and filters the projects based on what the user types.
